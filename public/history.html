@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Workout Monitor | History</title>
+
+  <!-- Vendor & existing styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.css" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
+        integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+
+  <!-- Your original CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/history.css" />
+
+  <!-- Pro theme (include ONCE) -->
+  <link rel="stylesheet" href="/css/pro.css" />
+</head>
+<body>
+
+  <!-- Pro app nav -->
+  <nav class="app-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">WM</div>
+        <div>Workout&nbsp;Monitor</div>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/exercise">Exercise</a>
+        <a href="/stats">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/docs" target="_blank">API Docs</a>
+      </div>
+      <button class="theme-toggle" data-theme-toggle>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  <main class="container">
+    <div class="card">
+      <h1 class="h1">Workout History</h1>
+      <p class="subtle">View, edit, or delete individual exercises. Use the picker to jump to a workout.</p>
+
+      <!-- Search & color key (kept, styled) -->
+      <div class="history-wrapper" style="background:transparent; padding-bottom:0;">
+        <div id="history-search-div">
+          <form>
+            <select id="history-search-select" class="input" style="width:260px;">
+              <option disabled value="default-option" selected>Select a workout</option>
+            </select>
+            <button id="history-search-btn" class="btn" type="button" style="margin-left:8px;">View all</button>
+          </form>
+        </div>
+
+        <div id="exercise-color-key">
+          <span id="color-key">Exercise colour key: </span>
+          <div id="resistance-key"><div>Resistance</div></div>
+          <div id="cardio-key"><div>Cardio</div></div>
+        </div>
+
+        <!-- Where history.js will render workout cards -->
+        <div class="history-content">
+          <div id="no-workout-history">
+            You have no workouts <i class="far fa-frown-open"></i>
+            <form action="/exercise">
+              <button id="add-workout-btn" class="btn">Add a new workout</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Delete confirmation modal (kept) -->
+  <div id="delete-modal-bg" class="modal-bg">
+    <div id="delete-modal-div" class="delete-modal">
+      <div class="delete-workout-div">
+        <div class="confirmation-heading">
+          <h4>Confirmation</h4>
+          <p>Are you sure you want to delete this workout?</p>
+        </div>
+        <div class="confirmation-btn-div">
+          <button id="go-back" class="confirm-btn" type="button">Go back</button>
+          <button id="confirm-delete" class="confirm-btn" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro footer -->
+  <footer class="footer container">
+    Built with ❤️ by sai vignesh chintala
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast">
+    Workout successfully deleted <i class="fas fa-check"></i>
+  </div>
+
+  <!-- Scripts (include ONCE) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Workout Monitor | Dashboard</title>
+
+  <!-- Vendor & existing styles -->
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
+        integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/stats.css" />
+
+  <!-- Pro theme (include ONCE) -->
+  <link rel="stylesheet" href="/css/pro.css" />
+
+  <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+  <!-- Pro app nav -->
+  <nav class="app-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">WT</div>
+        <div>Workout&nbsp;Monitor</div>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/exercise">Exercise</a>
+        <a href="/stats">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/docs" target="_blank">API Docs</a>
+      </div>
+      <button class="theme-toggle" data-theme-toggle>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  <main class="container">
+    <div class="card">
+      <h1 class="h1">Dashboard</h1>
+      <p class="subtle">Your last seven workouts at a glance — duration and total weight lifted.</p>
+
+      <!-- Keep original structure/IDs so stats.js continues to work -->
+      <div class="stats-wrapper" style="background:transparent;">
+        <div class="container mt" style="padding:0; max-width:100%;">
+
+          <div id="duration-heading" class="chart-heading">
+            <h3><i class="far fa-clock"></i> Workout Duration</h3>
+            <p>View the duration, in minutes, of each of your last seven workouts.</p>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card" id="duration-line">
+              <canvas id="canvas"></canvas>
+            </div>
+            <div class="card" id="duration-pie">
+              <canvas id="canvas2"></canvas>
+            </div>
+          </div>
+
+          <div id="weight-heading" class="chart-heading" style="margin-top:18px;">
+            <h3><i class="fas fa-dumbbell"></i> Weight Lifted</h3>
+            <p>View the kilograms lifted in each of your last seven workouts.</p>
+          </div>
+
+          <div class="grid cols-2">
+            <div class="card" id="weight-bar">
+              <canvas id="canvas3"></canvas>
+            </div>
+            <div class="card" id="weight-doughnut">
+              <canvas id="canvas4"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pro footer -->
+  <footer class="footer container">
+    Built with ❤️ by sai vignesh chintala
+  </footer>
+
+  <!-- Scripts (IDs match stats.js expectations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.8.0"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/stats.js"></script>
+  <!-- Pro theme controller (include ONCE) -->
+  <script src="/js/ui.js"></script>
+</body>
+</html>

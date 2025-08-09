@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/pro.css" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Workout Monitor | Home</title>
+
+  <!-- Vendor & existing styles -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/index.css" />
+
+  <!-- Pro theme -->
+  <link rel="stylesheet" href="/css/pro.css" />
+
+  <link rel="shortcut icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+  <!-- Pro app nav -->
+  <nav class="app-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">WM</div>
+        <div>Workout&nbsp;Monitor</div>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/exercise">Exercise</a>
+        <a href="/stats">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/docs" target="_blank">API Docs</a>
+      </div>
+      <button class="theme-toggle" data-theme-toggle>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  <main class="container">
+    <section class="grid cols-2">
+  <div class="card">
+    <h1 class="h1">Welcome back 👋</h1>
+    <p class="subtle">Log exercises, monitor progress, and explore stats for your last 7 workouts.</p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn primary" href="/exercise">Add Exercise</a>
+      <a class="btn" href="/stats">View Dashboard</a>
+      <a class="btn ghost" href="/history">Workout History</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">Quick Tips</h3>
+    <ul style="margin:0; padding-left:18px; color:var(--muted);">
+      <li>Use <span class="chip">Dashboard</span> to see your last 7 workouts.</li>
+      <li>Edit or delete any exercise from <strong>History</strong>.</li>
+      <li>Click <strong>API Docs</strong> to try endpoints live.</li>
+    </ul>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Pro footer -->
+  <footer class="footer container">
+    Built with ❤️ by sai vignesh chintala
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/workout.js"></script>
+  <script src="/js/index.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/ui.js"></script>
+
+</body>
+</html>

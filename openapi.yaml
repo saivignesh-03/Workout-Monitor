@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: Workout Monitor API
+  version: 1.1.0
+servers:
+  - url: http://localhost:8000
+components:
+  schemas:
+    Exercise:
+      type: object
+      required: [type, name, duration]
+      properties:
+        _id:
+          type: string
+          example: "66b9d3a1f2e0a12f34c56789"
+        type:
+          type: string
+          enum: [resistance, cardio]
+          example: resistance
+        name:
+          type: string
+          example: Bench Press
+        duration:
+          type: integer
+          minimum: 1
+          example: 20
+        weight:
+          type: integer
+          example: 60
+        reps:
+          type: integer
+          example: 8
+        sets:
+          type: integer
+          example: 4
+        distance:
+          type: number
+          format: float
+          example: 3.5
+    ExerciseUpdate:
+      type: object
+      description: Fields to update on an exercise (any subset).
+      properties:
+        type: { type: string, enum: [resistance, cardio] }
+        name: { type: string }
+        duration: { type: integer, minimum: 1 }
+        weight: { type: integer, minimum: 0 }
+        reps: { type: integer, minimum: 0 }
+        sets: { type: integer, minimum: 0 }
+        distance: { type: number, format: float, minimum: 0 }
+      example:
+        duration: 25
+        reps: 10
+    Workout:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: "66b9d2ff9e1b0f2a1c345678"
+        day:
+          type: string
+          format: date-time
+          example: "2025-08-09T12:00:00.000Z"
+        exercises:
+          type: array
+          items: { $ref: "#/components/schemas/Exercise" }
+        totalDuration:
+          type: integer
+          description: Computed by API (sum of exercise durations)
+          example: 75
+    Error:
+      type: object
+      properties:
+        message: { type: string, example: "Validation failed" }
+        details:
+          type: array
+          items: { type: object }
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { ok: { type: boolean, example: true } }
+
+  /api/workouts:
+    get:
+      summary: Get all workouts (newest first)
+      responses:
+        "200":
+          description: Array of workouts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Workout" }
+    post:
+      summary: Create a new workout
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                day:
+                  type: string
+                  format: date-time
+                  example: "2025-08-09T12:00:00.000Z"
+      responses:
+        "200":
+          description: Created workout
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workout" }
+
+  /api/workouts/{id}:
+    put:
+      summary: Append an exercise to a workout
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Exercise" }
+            examples:
+              resistance:
+                value:
+                  type: resistance
+                  name: Deadlift
+                  duration: 30
+                  weight: 90
+                  reps: 5
+                  sets: 5
+              cardio:
+                value:
+                  type: cardio
+                  name: Running
+                  duration: 25
+                  distance: 4.2
+      responses:
+        "200":
+          description: Updated workout
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workout" }
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    delete:
+      summary: Delete a workout
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                example: { ok: true }
+        "404":
+          description: Not found
+
+  /api/workouts/{workoutId}/exercises/{exerciseId}:
+    patch:
+      summary: Update a single exercise inside a workout
+      parameters:
+        - name: workoutId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: exerciseId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExerciseUpdate" }
+      responses:
+        "200":
+          description: Updated workout with modified exercise
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workout" }
+        "404":
+          description: Not found
+    delete:
+      summary: Remove a single exercise inside a workout
+      parameters:
+        - name: workoutId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: exerciseId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Updated workout after removal
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Workout" }
+        "404":
+          description: Not found

@@ -1,0 +1,234 @@
+/* ====== Pro UI Theme (global) ====== */
+
+/* CSS Reset (safe minimal) */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+
+/* Theme Tokens */
+:root {
+  --bg: #0b0c10;
+  --panel: #11141a;
+  --panel-2: #151923;
+  --text: #e6e8ec;
+  --muted: #aab1bd;
+  --accent: #3dd6a2;
+  --accent-2: #00b894;
+  --card: #0f1218;
+  --border: #262a34;
+  --danger: #ff6b6b;
+  --warn: #f2c94c;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+}
+
+:root.light {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --text: #171923;
+  --muted: #4a5568;
+  --accent: #00b894;
+  --accent-2: #009e80;
+  --card: #ffffff;
+  --border: #e6e8ec;
+  --shadow: 0 12px 28px rgba(22, 31, 50, .08);
+}
+
+
+/* Base */
+body {
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(61,214,162,.12), transparent 40%),
+              radial-gradient(800px 600px at 110% 10%, rgba(0,184,148,.12), transparent 30%),
+              var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+/* Layout */
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 20px 0 52px;
+}
+
+/* App Nav */
+.app-nav {
+  position: sticky; top: 0;
+  backdrop-filter: saturate(1.2) blur(8px);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  border-bottom: 1px solid var(--border);
+  z-index: 999;
+}
+.app-nav .nav-inner {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; letter-spacing: .2px;
+}
+.brand .logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center; color: #0b0c10; font-weight: 800;
+}
+.nav-links {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-weight: 600;
+  padding: 8px 12px; border-radius: 10px;
+}
+.nav-links a.active, .nav-links a:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--muted);
+  cursor: pointer; user-select: none;
+}
+.theme-toggle:hover { color: var(--text); }
+
+/* Headings */
+.h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: .3px;
+  margin: 18px 0 10px;
+}
+.subtle {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+/* Cards & Panels */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.card + .card { margin-top: 14px; }
+
+.grid {
+  display: grid; gap: 16px;
+}
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .grid.cols-3 { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .grid.cols-2 { grid-template-columns: 1fr; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text);
+  text-decoration: none; font-weight: 600; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b0c10; border: none; }
+.btn.ghost { background: transparent; }
+.btn.danger { background: color-mix(in srgb, var(--danger) 18%, transparent); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+
+/* Forms */
+.input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+}
+.label { display:block; font-weight: 600; margin-bottom: 8px; color: var(--muted); }
+.form-row { display: grid; gap: 12px; }
+.form-row.cols-2 { grid-template-columns: repeat(2,1fr); }
+@media (max-width: 768px) { .form-row.cols-2 { grid-template-columns: 1fr; } }
+
+/* Tables (for stats/history) */
+.table {
+  width: 100%; border-collapse: collapse; overflow: hidden; border-radius: var(--radius);
+}
+.table th, .table td {
+  padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left;
+}
+.table thead th { background: var(--panel-2); color: var(--muted); font-weight: 700; }
+.table tr:hover td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* Chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: var(--accent);
+}
+
+/* Footer */
+.footer {
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--panel);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  text-align: center;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* --- Form polish --- */
+select, .input, textarea, button, .btn {
+  outline: none;
+}
+.input:focus, select:focus, textarea:focus, .btn:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+
+/* Dark-friendly selects (incl. History dropdown) */
+select#history-search-select,
+select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+select#history-search-select option,
+select option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Links */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Subtle scrollbars (WebKit) */
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+/* Canvas cards (stats) keep aspect nicely */
+.card canvas { width: 100% !important; height: auto !important; }
+
+/* Small screens spacing */
+@media (max-width: 520px) {
+  .nav-links { gap: 6px; }
+  .btn { padding: 9px 12px; }
+}
+
